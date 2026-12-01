@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catholic Kampala - Mass Times, Prayers & Rosary</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui;background:#FFF8E7;color:#222}
+header{background:#7A1C1C;color:white;padding:16px;text-align:center;position:sticky;top:0}
+header h1{margin:0;font-size:22px} header p{margin:4px 0 0;font-size:13px;opacity:.9}
+.tabs{display:flex;background:white;position:sticky;top:72px;box-shadow:0 2px 8px #0001}
+.tabs button{flex:1;padding:14px 4px;border:0;background:white;font-weight:700;cursor:pointer}
+.tabs button.active{color:#7A1C1C;border-bottom:3px solid #C9A227}
+.wrap{padding:14px;max-width:700px;margin:auto}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-bottom:12px}
+.card{background:white;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px #0001;border-left:5px solid #C9A227}
+.card h3{margin:0 0 4px} .muted{color:#666;font-size:13px}
+.badge{display:inline-block;background:#FFF3CD;padding:4px 8px;border-radius:20px;font-size:12px;margin:3px 3px 0 0}
+.btn{display:block;text-align:center;background:#7A1C1C;color:white;padding:12px;border-radius:10px;text-decoration:none;margin-top:10px;font-weight:700}
+.prayer{background:white;padding:16px;border-radius:14px;margin-bottom:12px;line-height:1.7}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>✝️ Catholic Kampala</h1>
+<p>Mass Times • Confession • Adoration • Daily Prayers</p>
+</header>
+
+<div class="tabs">
+<button onclick="show('parishes',this)" class="active">⛪ Parishes</button>
+<button onclick="show('prayers',this)">🙏 Daily Prayers</button>
+<button onclick="show('rosary',this)">📿 Rosary</button>
+</div>
+
+<div class="wrap">
+
+<!-- PARISHES -->
+<div id="parishes">
+<input id="search" placeholder="Search Parish... e.g. Rubaga, Nsambya, Munyonyo" oninput="filterParishes()">
+<div id="list"></div>
+<p class="muted" style="text-align:center">Know a time is wrong? WhatsApp us to update.</p>
+</div>
+
+<!-- PRAYERS -->
+<div id="prayers" class="hidden">
+<div class="prayer"><h3>☀️ Morning Offering</h3><p>O Jesus, through the Immaculate Heart of Mary, I offer You my prayers, works, joys, and sufferings of this day for all the intentions of Your Sacred Heart...</p><p><i>[You will paste full text here]</i></p></div>
+<div class="prayer"><h3>🌙 Evening Prayer</h3><p>O my God, at the end of this day I thank You for all Your blessings... I ask pardon for my sins...</p></div>
+<div class="prayer"><h3>📖 Daily Readings</h3><p>Tap to read today's readings on USCCB / Vatican site.</p><a class="btn" href="https://bible.usccb.org/readings/calendar" target="_blank">Open Today's Readings</a></div>
+</div>
+
+<!-- ROSARY -->
+<div id="rosary" class="hidden">
+<div class="prayer"><h3>📿 Today's Rosary</h3><p id="todayRosary"></p></div>
+<div class="prayer"><h3>How to Pray</h3><p>1. Sign of Cross • 2. Apostles' Creed • 3. Our Father • 4. 3x Hail Mary • 5. Glory Be • 6. 5 Mysteries (Our Father + 10x Hail Mary + Glory Be each)</p></div>
+<div class="prayer"><h3>Joyful Mysteries - Mon & Sat</h3><p>1. Annunciation • 2. Visitation • 3. Nativity • 4. Presentation • 5. Finding Jesus in Temple</p></div>
+<div class="prayer"><h3>Sorrowful - Tue & Fri</h3><p>1. Agony in Garden • 2. Scourging • 3. Crowning with Thorns • 4. Carrying Cross • 5. Crucifixion</p></div>
+<div class="prayer"><h3>Glorious - Wed & Sun</h3><p>1. Resurrection • 2. Ascension • 3. Holy Spirit • 4. Assumption • 5. Coronation of Mary</p></div>
+<div class="prayer"><h3>Luminous - Thu</h3><p>1. Baptism of Jesus • 2. Wedding at Cana • 3. Proclamation of Kingdom • 4. Transfiguration • 5. Institution of Eucharist</p></div>
+</div>
+
+</div>
+
+<script>
+const parishes = [
+{name:"St. Mary's Cathedral - Rubaga", area:"Rubaga", sunday:"7:00 AM, 9:00 AM, 11:00 AM, 5:00 PM", weekday:"6:30 AM, 12:30 PM, 5:30 PM", confession:"Sat 4:00 - 6:00 PM", adoration:"Thurs 3:00 - 6:00 PM", phone:"", maps:"https://maps.google.com/?q=Rubaga+Cathedral+Kampala"},
+{name:"Uganda Martyrs Shrine - Munyonyo", area:"Munyonyo", sunday:"7:00 AM, 9:00 AM, 11:00 AM", weekday:"6:30 AM, 5:30 PM", confession:"Sat 4:00 PM", adoration:"First Friday", phone:"", maps:"https://maps.google.com/?q=Munyonyo+Martyrs+Shrine"},
+{name:"St. Francis - Nsambya", area:"Nsambya", sunday:"7:00 AM, 9:00 AM, 11:00 AM", weekday:"6:30 AM, 12:30 PM", confession:"Sat 4:00 - 5:30 PM", adoration:"Thursday", phone:"", maps:"https://maps.google.com/?q=Nsambya+Church+Kampala"},
+];
+
+function render(list){
+  document.getElementById('list').innerHTML = list.map(p=>`
+  <div class="card">
+    <h3>${p.name}</h3><div class="muted">${p.area}</div>
+    <p><b>🕊️ Sunday Mass:</b> ${p.sunday}</p>
+    <p><b>Weekday:</b> ${p.weekday}</p>
+    <p><span class="badge">✝️ Confession: ${p.confession}</span> <span class="badge">🕯️ Adoration: ${p.adoration}</span></p>
+    <a class="btn" href="${p.maps}" target="_blank">📍 Get Directions</a>
+  </div>`).join('');
+}
+function filterParishes(){
+  const q=document.getElementById('search').value.toLowerCase();
+  render(parishes.filter(p=>(p.name+p.area).toLowerCase().includes(q)));
+}
+function show(id,btn){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['parishes','prayers','rosary'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+const day=new Date().getDay();
+const rosaryMap={0:"Glorious",1:"Joyful",2:"Sorrowful",3:"Glorious",4:"Luminous",5:"Sorrowful",6:"Joyful"};
+document.getElementById('todayRosary').innerHTML = "Today is <b>"+rosaryMap[day]+" Mysteries</b>. Pray it below.";
+render(parishes);
+</script>
+</body>
+</html>
