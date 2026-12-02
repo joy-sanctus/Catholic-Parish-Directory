@@ -70,12 +70,6 @@ function filterParishes(){
   const q=document.getElementById('search').value.toLowerCase();
   render(parishes.filter(p=>(p.name+p.area).toLowerCase().includes(q)));
 }
-function show(id,btn){
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  ['parishes','prayers','rosary'].forEach(x=>document.getElementById(x).classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-}
 const day=new Date().getDay();
 const rosaryMap={0:"Glorious",1:"Joyful",2:"Sorrowful",3:"Glorious",4:"Luminous",5:"Sorrowful",6:"Joyful"};
 document.getElementById('todayRosary').innerHTML = "Today is <b>"+rosaryMap[day]+" Mysteries</b>. Pray it below.";
