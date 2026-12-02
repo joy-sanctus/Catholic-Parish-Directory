@@ -3,14 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Catholic Kampala - Mass Times, Prayers & Rosary</title>
+<title>Catholic Kampala</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:system-ui;background:#FFF8E7;color:#222}
-header{background:#7A1C1C;color:white;padding:16px;text-align:center;position:sticky;top:0}
+header{background:#7A1C1C;color:white;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
 header h1{margin:0;font-size:22px} header p{margin:4px 0 0;font-size:13px;opacity:.9}
-.tabs{display:flex;background:white;position:sticky;top:72px;box-shadow:0 2px 8px #0001}
-.tabs button{flex:1;padding:14px 4px;border:0;background:white;font-weight:700;cursor:pointer}
-.tabs button.active{color:#7A1C1C;border-bottom:3px solid #C9A227}
+.tabs{background:white;padding:14px;text-align:center;font-weight:800;color:#7A1C1C;border-bottom:3px solid #C9A227;position:sticky;top:72px}
 .wrap{padding:14px;max-width:700px;margin:auto}
 input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-bottom:12px}
 .card{background:white;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px #0001;border-left:5px solid #C9A227}
@@ -18,61 +16,78 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-bo
 .badge{display:inline-block;background:#FFF3CD;padding:4px 8px;border-radius:20px;font-size:12px;margin:3px 3px 0 0}
 .btn{display:block;text-align:center;background:#7A1C1C;color:white;padding:12px;border-radius:10px;text-decoration:none;margin-top:10px;font-weight:700}
 .prayer{background:white;padding:16px;border-radius:14px;margin-bottom:12px;line-height:1.7}
-.hidden{display:none}
+.prayer h3{color:#7A1C1C;margin-top:0}
+.section-title{text-align:center;margin:30px 0 12px;color:#7A1C1C}
+details{margin-bottom:8px} summary{font-weight:700;cursor:pointer;padding:10px;background:#FFF3CD;border-radius:10px}
 </style>
 </head>
 <body>
-<header>
-<h1>✝️ Catholic Kampala</h1>
-<p>Mass Times • Confession • Adoration • Daily Prayers</p>
-</header>
-
-<div class="tabs">
-<button class="active">⛪ Parishes in Kampala</button>
-</div>
+<header><h1>✝️ Catholic Kampala</h1><p>Mass Times • Confession • Adoration • Daily Prayers</p></header>
+<div class="tabs">⛪ Parishes in Kampala</div>
 
 <div class="wrap">
-
-<!-- PARISHES -->
-<div id="parishes">
-<input id="search" placeholder="Search Parish... e.g. Rubaga, Nsambya, Munyonyo" oninput="filterParishes()">
+<input id="search" placeholder="Search Parish... e.g. Rubaga, Nsambya" oninput="filterParishes()">
 <div id="list"></div>
 <p class="muted" style="text-align:center">Know a time is wrong? WhatsApp us to update.</p>
+
+<!-- ============ DAILY MASS READINGS ============ -->
+<h2 class="section-title">📖 Daily Mass Readings</h2>
+<div class="prayer">
+<h3>Readings for Today</h3>
+<p>First Reading, Responsorial Psalm, Gospel for today's Mass.</p>
+<a class="btn" href="https://bible.usccb.org/readings/calendar" target="_blank">Open Today's Readings - USCCB</a>
+<a class="btn" style="background:#C9A227;color:#222" href="https://www.vatican.va/archive/ENG0839/_INDEX.HTM" target="_blank">Open Catechism / Vatican</a>
 </div>
 
-<!-- PRAYERS -->
-<div id="prayers" class="hidden">
-<div class="prayer"><h3>☀️ Morning Offering</h3><p>O Jesus, through the Immaculate Heart of Mary, I offer You my prayers, works, joys, and sufferings of this day for all the intentions of Your Sacred Heart...</p><p><i>[You will paste full text here]</i></p></div>
-<div class="prayer"><h3>🌙 Evening Prayer</h3><p>O my God, at the end of this day I thank You for all Your blessings... I ask pardon for my sins...</p></div>
-<div class="prayer"><h3>📖 Daily Readings</h3><p>Tap to read today's readings on USCCB / Vatican site.</p><a class="btn" href="https://bible.usccb.org/readings/calendar" target="_blank">Open Today's Readings</a></div>
+<!-- ============ DAILY PRAYERS ============ -->
+<h2 class="section-title">🙏 Daily Prayers - Morning & Evening</h2>
+
+<div class="prayer">
+<h3>☀️ MORNING PRAYERS</h3>
+<details open><summary>1. Morning Offering</summary><p>O Jesus, through the Immaculate Heart of Mary, I offer You my prayers, works, joys, and sufferings of this day for all the intentions of Your Sacred Heart, in union with the Holy Sacrifice of the Mass throughout the world, for the salvation of souls, the reparation of sins, the reunion of all Christians, and in particular for the intentions of the Holy Father this month. Amen.</p></details>
+<details><summary>2. Act of Faith</summary><p>O my God, I firmly believe that You are one God in three Divine Persons, Father, Son, and Holy Spirit. I believe that Your Divine Son became man and died for our sins and that He will come to judge the living and the dead. I believe these and all the truths which the Holy Catholic Church teaches because You have revealed them who are eternal truth and wisdom, who can neither deceive nor be deceived. In this faith I intend to live and die. Amen.</p></details>
+<details><summary>3. Act of Hope</summary><p>O my God, relying on Your almighty power and infinite mercy and promises, I hope to obtain pardon of my sins, the help of Your grace and life everlasting, through the merits of Jesus Christ, my Lord and Redeemer. Amen.</p></details>
+<details><summary>4. Act of Charity</summary><p>O my God, I love You above all things, with my whole heart and soul, because You are all good and worthy of all love. I love my neighbour as myself for the love of You. I forgive all who have injured me, and I ask pardon of all whom I have injured. Amen.</p></details>
+<details><summary>5. Act of Contrition</summary><p>O my God, I am heartily sorry for having offended You, and I detest all my sins because of Your just punishments, but most of all because they offend You, my God, who are all good and deserving of all my love. I firmly resolve with the help of Your grace to sin no more and to avoid the near occasion of sin. Amen.</p></details>
+<details><summary>6. Hail Holy Queen</summary><p>Hail, Holy Queen, Mother of mercy, our life, our sweetness and our hope. To thee do we cry, poor banished children of Eve. To thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us, and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary! Pray for us, O Holy Mother of God, that we may be made worthy of the promises of Christ. Amen.</p></details>
 </div>
+
+<div class="prayer">
+<h3>🌙 EVENING PRAYERS</h3>
+<details open><summary>1. Examination of Conscience</summary><p>O my God, I thank You for all the blessings of this day. Help me to see where I have failed You, in thought, word and deed. Give me the grace to be sorry and to do better tomorrow.</p></details>
+<details><summary>2. Act of Contrition</summary><p>O my God, I am heartily sorry for having offended You, and I detest all my sins because of Your just punishments, but most of all because they offend You, my God, who are all good and deserving of all my love. I firmly resolve with the help of Your grace to sin no more and to avoid the near occasion of sin. Amen.</p></details>
+<details><summary>3. Act of Faith, Hope & Charity</summary><p><b>Faith:</b> O my God, I firmly believe all the truths the Holy Catholic Church teaches.<br><b>Hope:</b> O my God, I hope in Your mercy for pardon and eternal life.<br><b>Charity:</b> O my God, I love You above all things and my neighbour as myself. Amen.</p></details>
+<details><summary>4. Hail Holy Queen</summary><p>Hail, Holy Queen, Mother of mercy, our life, our sweetness and our hope... O clement, O loving, O sweet Virgin Mary! Pray for us, O Holy Mother of God, that we may be made worthy of the promises of Christ. Amen.</p></details>
+<details><summary>5. Prayer to Guardian Angel</summary><p>Angel of God, my guardian dear, to whom God's love commits me here, ever this day, be at my side, to light and guard, to rule and guide. Amen.</p></details>
+</div>
+
+<!-- ============ ROSARY ============ -->
+<h2 class="section-title">📿 Holy Rosary</h2>
+<div class="prayer"><h3>Today's Rosary</h3><p id="todayRosary"></p></div>
+<div class="prayer">
+<h3>How To Pray The Rosary</h3>
+<p><b>1.</b> Sign of the Cross + Apostles' Creed<br><b>2.</b> Our Father<br><b>3.</b> 3x Hail Mary (for Faith, Hope, Charity)<br><b>4.</b> Glory Be<br><b>5.</b> Announce each Mystery: Our Father + 10x Hail Mary + Glory Be + Fatima Prayer: <i>"O my Jesus, forgive us our sins, save us from the fires of hell, lead all souls to Heaven, especially those most in need of Thy mercy."</i><br><b>6.</b> End with Hail Holy Queen</p>
+</div>
+<div class="prayer"><h3>Joyful Mysteries - Mon & Sat</h3><p>1. The Annunciation<br>2. The Visitation<br>3. The Nativity<br>4. The Presentation<br>5. Finding Jesus in the Temple</p></div>
+<div class="prayer"><h3>Sorrowful Mysteries - Tue & Fri</h3><p>1. Agony in the Garden<br>2. Scourging at the Pillar<br>3. Crowning with Thorns<br>4. Carrying of the Cross<br>5. The Crucifixion</p></div>
+<div class="prayer"><h3>Glorious Mysteries - Wed & Sun</h3><p>1. The Resurrection<br>2. The Ascension<br>3. Descent of the Holy Spirit<br>4. The Assumption of Mary<br>5. Coronation of Mary</p></div>
+<div class="prayer"><h3>Luminous Mysteries - Thu</h3><p>1. Baptism of Jesus<br>2. Wedding at Cana<br>3. Proclamation of the Kingdom<br>4. The Transfiguration<br>5. Institution of the Eucharist</p></div>
+
+<div class="prayer"><h3>Our Father / Hail Mary / Glory Be</h3>
+<p><b>Our Father:</b> Our Father, who art in heaven, hallowed be Thy name; Thy kingdom come; Thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.<br><br><b>Hail Mary:</b> Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.<br><br><b>Glory Be:</b> Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen.</p></div>
 
 </div>
 
 <script>
-const parishes = [
-{name:"St. Mary's Cathedral - Rubaga", area:"Rubaga", sunday:"7:00 AM, 9:00 AM, 11:00 AM, 5:00 PM", weekday:"6:30 AM, 12:30 PM, 5:30 PM", confession:"Sat 4:00 - 6:00 PM", adoration:"Thurs 3:00 - 6:00 PM", phone:"", maps:"https://maps.google.com/?q=Rubaga+Cathedral+Kampala"},
-{name:"Uganda Martyrs Shrine - Munyonyo", area:"Munyonyo", sunday:"7:00 AM, 9:00 AM, 11:00 AM", weekday:"6:30 AM, 5:30 PM", confession:"Sat 4:00 PM", adoration:"First Friday", phone:"", maps:"https://maps.google.com/?q=Munyonyo+Martyrs+Shrine"},
-{name:"St. Francis - Nsambya", area:"Nsambya", sunday:"7:00 AM, 9:00 AM, 11:00 AM", weekday:"6:30 AM, 12:30 PM", confession:"Sat 4:00 - 5:30 PM", adoration:"Thursday", phone:"", maps:"https://maps.google.com/?q=Nsambya+Church+Kampala"},
+const parishes=[
+{name:"St. Mary's Cathedral - Rubaga",area:"Rubaga",sunday:"7:00 AM, 9:00 AM, 11:00 AM, 5:00 PM",weekday:"6:30 AM, 12:30 PM, 5:30 PM",confession:"Sat 4:00 - 6:00 PM",adoration:"Thurs 3:00 - 6:00 PM",maps:"https://maps.google.com/?q=Rubaga+Cathedral+Kampala"},
+{name:"Uganda Martyrs Shrine - Munyonyo",area:"Munyonyo",sunday:"7:00 AM, 9:00 AM, 11:00 AM",weekday:"6:30 AM, 5:30 PM",confession:"Sat 4:00 PM",adoration:"First Friday",maps:"https://maps.google.com/?q=Munyonyo+Martyrs+Shrine"},
+{name:"St. Francis - Nsambya",area:"Nsambya",sunday:"7:00 AM, 9:00 AM, 11:00 AM",weekday:"6:30 AM, 12:30 PM",confession:"Sat 4:00 - 5:30 PM",adoration:"Thursday",maps:"https://maps.google.com/?q=Nsambya+Church+Kampala"},
 ];
-
-function render(list){
-  document.getElementById('list').innerHTML = list.map(p=>`
-  <div class="card">
-    <h3>${p.name}</h3><div class="muted">${p.area}</div>
-    <p><b>🕊️ Sunday Mass:</b> ${p.sunday}</p>
-    <p><b>Weekday:</b> ${p.weekday}</p>
-    <p><span class="badge">✝️ Confession: ${p.confession}</span> <span class="badge">🕯️ Adoration: ${p.adoration}</span></p>
-    <a class="btn" href="${p.maps}" target="_blank">📍 Get Directions</a>
-  </div>`).join('');
-}
-function filterParishes(){
-  const q=document.getElementById('search').value.toLowerCase();
-  render(parishes.filter(p=>(p.name+p.area).toLowerCase().includes(q)));
-}
-const day=new Date().getDay();
-const rosaryMap={0:"Glorious",1:"Joyful",2:"Sorrowful",3:"Glorious",4:"Luminous",5:"Sorrowful",6:"Joyful"};
-document.getElementById('todayRosary').innerHTML = "Today is <b>"+rosaryMap[day]+" Mysteries</b>. Pray it below.";
+function render(list){document.getElementById('list').innerHTML=list.map(p=>`<div class="card"><h3>${p.name}</h3><div class="muted">${p.area}</div><p><b>Sunday Mass:</b> ${p.sunday}</p><p><b>Weekday:</b> ${p.weekday}</p><p><span class="badge">Confession: ${p.confession}</span> <span class="badge">Adoration: ${p.adoration}</span></p><a class="btn" href="${p.maps}" target="_blank">📍 Get Directions</a></div>`).join('');}
+function filterParishes(){const q=document.getElementById('search').value.toLowerCase();render(parishes.filter(p=>(p.name+p.area).toLowerCase().includes(q)));}
+const day=new Date().getDay(); const m={0:"Glorious",1:"Joyful",2:"Sorrowful",3:"Glorious",4:"Luminous",5:"Sorrowful",6:"Joyful"};
+document.getElementById('todayRosary').innerHTML="Today is <b>"+m[day]+" Mysteries</b>. Scroll below to pray it.";
 render(parishes);
 </script>
 </body>
